@@ -192,7 +192,12 @@
       },
       "chrome-devtools-local-browser": {
         "type": "local",
-        "command": ["npx", "-y", "chrome-devtools-mcp@latest", "--autoConnect"],
+        "command": [
+          "pnpm",
+          "dlx",
+          "chrome-devtools-mcp@latest",
+          "--autoConnect"
+        ],
         "disabled": true
       },
       "chrome-devtools-remote-cloudflare-browser": {
