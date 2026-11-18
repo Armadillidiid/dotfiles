@@ -28,7 +28,7 @@ type HyprctlWorkspace struct {
 // disableWorkspace disables a special workspace
 func disableWorkspace(workspace string) {
 	fmt.Printf("Disabling special workspace: %s\n", workspace)
-	cmd := exec.Command("hyprctl", "dispatch", "togglespecialworkspace", workspace)
+	cmd := exec.Command("hyprctl", "dispatch", fmt.Sprintf("hl.dsp.workspace.toggle_special(%q)", workspace))
 	if err := cmd.Run(); err != nil {
 		log.Fatalf("Failed to disable workspace: %v", err)
 	}

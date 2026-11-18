@@ -45,5 +45,5 @@ disableSpecialWorkspace()
  */
 function disableWorkspace(workspace) {
   console.log(`Disabling special workspace: ${workspace}`);
-  execCommand(`hyprctl dispatch togglespecialworkspace ${workspace}`);
+  execCommand(`hyprctl dispatch "hl.dsp.workspace.toggle_special('${workspace}')"`);
 }

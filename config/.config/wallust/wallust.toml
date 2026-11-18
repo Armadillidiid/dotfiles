@@ -32,6 +32,10 @@ threshold = 10
 hypr.template = 'templates/colors-hyprland.conf'
 hypr.target = '~/.config/hypr/wallust/wallust-hyprland.conf'
 
+# Lua variant used by Hyprland (hyprlock still reads the .conf above)
+hyprlua.template = 'templates/colors-hyprland.lua'
+hyprlua.target = '~/.config/hypr/wallust/wallust-hyprland.lua'
+
 rofi.template = 'templates/colors-rofi.rasi'
 rofi.target = '~/.config/rofi/wallust/colors-rofi.rasi'
 

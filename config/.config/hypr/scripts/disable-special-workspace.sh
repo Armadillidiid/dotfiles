@@ -6,7 +6,7 @@ FILE_PATH="$HOME/.cache/last_special_workspace"
 disable_workspace() {
   local workspace=$1
   echo "Disabling special workspace: $workspace"
-  hyprctl dispatch togglespecialworkspace "$workspace"
+  hyprctl dispatch "hl.dsp.workspace.toggle_special('$workspace')"
 }
 
 # Function to disable the current special workspace and save its name to a file

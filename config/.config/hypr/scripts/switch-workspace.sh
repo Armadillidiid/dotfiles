@@ -12,7 +12,7 @@ fi
 source "$HOME/.config/hypr/scripts/move-toggled-window-to-workspace.sh"
 
 # Execute the hyprctl command
-hyprctl dispatch workspace "$1"
+hyprctl dispatch "hl.dsp.focus({ workspace = '$1' })"
 
 # Run the disable-special-workspace script
 source "$HOME/.config/hypr/scripts/disable-special-workspace.sh"

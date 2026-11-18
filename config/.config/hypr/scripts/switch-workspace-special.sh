@@ -11,6 +11,6 @@ fi
 source "$HOME/.config/hypr/scripts/move-toggled-window-to-workspace.sh"
 
 # Execute the hyprctl command
-hyprctl dispatch togglespecialworkspace "$1"
+hyprctl dispatch "hl.dsp.workspace.toggle_special('$1')"
 
 
