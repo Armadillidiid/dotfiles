@@ -82,5 +82,9 @@ alias drit='docker container run -it'
 alias dsta='docker stop $(docker ps -q)'
 alias dxcit='docker container exec -it'
 
-# Kitty
-alias ssh='kitten ssh'
+# Kitty: the SSH kitten only works in a real kitty window. Inside zellij the
+# kitty vars are inherited but the kitten protocol can't traverse the
+# multiplexer, so fall back to plain ssh there.
+if [[ -n "$KITTY_WINDOW_ID" && -z "$ZELLIJ" ]]; then
+  alias ssh='kitten ssh'
+fi

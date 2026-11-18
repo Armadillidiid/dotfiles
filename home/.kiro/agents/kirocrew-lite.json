@@ -3,5 +3,6 @@
   "model": "auto",
   "tools": [],
   "mcpServers": {},
-  "prompt": ""
+  "prompt": "",
+  "includeMcpJson": false
 }

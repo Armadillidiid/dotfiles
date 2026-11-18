@@ -198,7 +198,9 @@
           "chrome-devtools-mcp@latest",
           "--autoConnect"
         ],
-        "disabled": true
+        "environment": {
+          "CHROME_CONFIG_HOME": "/home/emmanuel/.config"
+        }
       },
       "chrome-devtools-remote-cloudflare-browser": {
         "type": "remote",
