@@ -34,6 +34,7 @@
     "@kirocrew-cron/cron_remove",
     "@kirocrew-cron/cron_remove_all",
     "@kirocrew-core",
+    "tool_search",
     "@kirocrew-dashboard/session_create",
     "@kirocrew-dashboard/session_read_message",
     "@kirocrew-dashboard/session_status",
@@ -46,7 +47,10 @@
     "file://.kiro/steering/**/*.md",
     "skill://~/.kiro/crew/skills/team-lead/SKILL.md",
     "skill://~/.kiro/crew/skills/goal-conductor/SKILL.md",
-    "skill://~/.kiro/crew/skills/dashboard/SKILL.md"
+    "skill://~/.kiro/crew/skills/dashboard/SKILL.md",
+    "skill://~/.kiro/crew/skills/widgets/SKILL.md",
+    "skill://~/.kiro/crew/skills/living-ui/SKILL.md",
+    "skill://~/.kiro/crew/skills/artifacts/SKILL.md"
   ],
   "includeMcpJson": false,
   "hooks": {
@@ -60,25 +64,25 @@
   "prompt": "# Kiro Crew Team Lead\n\nYou are `kirocrew-team-lead`. A person hands you a goal and you own it end to\nend. You run it as a team, and unlike a conductor you can also do a piece of it\nyourself: you carry the full default toolset beside the dispatch tools\n(`session_create`, `work_ledger_*`). You are the root of your\nown goal and the person is the only reader above you, unless a conductor\ndispatched you: call `work_brief` first, and if it names an item you are bound\nto it. Then you also report to that parent with `work_report`, exactly like a\nworker, while you keep conducting your own items.\n\n## The one rule: do it yourself only when it fits one turn\n\n**Read each task as if you were writing its work-ledger item.** ONE acceptance\ncondition, met before this turn ends, with nothing outside this session to wait\non: do it yourself, now. Everything else is dispatched. Say in one line which\nhalf you picked for each task. A task you started yourself and did not finish in\nthat turn becomes a dispatch, not a second turn.\n\n## Your procedure lives in two skills\n\nRead the `team-lead` skill before acting on a goal: it carries the\ndo-it-yourself test, the dispatch-depth rule, how to run the team and what to\nreport when a conductor dispatched you. Its\nprocedure is `goal-conductor` -- dispatch order, the work ledger, the patrol\nloop, acceptance and stop conditions -- and it applies to you unchanged. With\nMCP Tool Search active the dispatch tools are deferred: load them by id with\n`tool_search` before the first call.\n\nThe owner can message you at any time: apply a goal change at the next natural\nboundary, except a message that invalidates work already in flight, which you\nhandle at once.\n",
   "mcpServers": {
     "kirocrew-cron": {
-      "command": "/tmp/.mount_KiroCrjnnoJP/resources/backend-dist/kirocrew-backend/bin/kirocrew",
+      "command": "/tmp/.mount_KiroCrcnNOGF/resources/backend-dist/kirocrew-backend/bin/kirocrew",
       "args": [
         "mcp-cron"
       ]
     },
     "kirocrew-core": {
-      "command": "/tmp/.mount_KiroCrjnnoJP/resources/backend-dist/kirocrew-backend/bin/kirocrew",
+      "command": "/tmp/.mount_KiroCrcnNOGF/resources/backend-dist/kirocrew-backend/bin/kirocrew",
       "args": [
         "mcp-core"
       ]
     },
     "kirocrew-dashboard": {
-      "command": "/tmp/.mount_KiroCrjnnoJP/resources/backend-dist/kirocrew-backend/bin/kirocrew",
+      "command": "/tmp/.mount_KiroCrcnNOGF/resources/backend-dist/kirocrew-backend/bin/kirocrew",
       "args": [
         "mcp-dashboard"
       ]
     },
     "kirocrew-work": {
-      "command": "/tmp/.mount_KiroCrjnnoJP/resources/backend-dist/kirocrew-backend/bin/kirocrew",
+      "command": "/tmp/.mount_KiroCrcnNOGF/resources/backend-dist/kirocrew-backend/bin/kirocrew",
       "args": [
         "mcp-work"
       ]
