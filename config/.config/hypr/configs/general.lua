@@ -127,6 +127,10 @@ hl.config({
 		force_default_wallpaper = 0,
 		disable_hyprland_logo = true,
 		vrr = 1,
+		-- Let a freshly started lock client take over a stale lock left behind by
+		-- a crashed lockscreen app; otherwise Hyprland refuses to re-lock and the
+		-- session is stuck on the black "lockscreen app died" screen.
+		allow_session_lock_restore = true,
 	},
 
 	debug = {

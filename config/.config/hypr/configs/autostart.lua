@@ -100,7 +100,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd([[gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"]])
 	hl.exec_cmd([[kvantummanager --set "GraphiteDark"]])
 
-	hl.exec_cmd("handy --start-hidden")
+	-- hl.exec_cmd("handy --start-hidden")
 	hl.exec_cmd("hex service")
 	hl.exec_cmd("slack --startup")
 end)
