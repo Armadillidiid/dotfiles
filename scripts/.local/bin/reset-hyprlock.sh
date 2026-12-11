@@ -28,23 +28,42 @@ if [ -z "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || ! hyprctl version >/dev/null 2>&
 fi
 
 # Read DPMS state before touching anything that could wake the outputs.
-monitors_json=$(hyprctl -j monitors 2>/dev/null)
-if printf '%s' "$monitors_json" | grep -q '"dpmsStatus": false'; then
+monitors_json=$(hyprctl -j monitors 2>/dev/null) || {
+  echo "reset-hyprlock: could not read monitor state" >&2
+  exit 1
+}
+dpms_off=$(printf '%s' "$monitors_json" | jq -r 'any(.[]; .dpmsStatus == false)') || {
+  echo "reset-hyprlock: could not read monitor DPMS state" >&2
+  exit 1
+}
+if [ "$dpms_off" = true ]; then
   dpms_off=1
 else
   dpms_off=0
 fi
 
-# Drops a session lock whose owner has died. No-op when no lock is held
-# (returns "session is not locked"), or when a live client owns the lock.
-eval_out=$(hyprctl eval 'hl.clear_crashed_lockscreen()' 2>&1)
+# A live locker cannot be cleared with clear_crashed_lockscreen(). Restart it
+# with lock restoration enabled so the session stays protected.
+eval_rc=0
+eval_out=$(hyprctl eval 'hl.clear_crashed_lockscreen()' 2>&1) || eval_rc=$?
 case "$eval_out" in
+  *"session is locked with a client"*)
+    exec "$HOME/.config/hypr/scripts/refresh-hyprlock.sh"
+    ;;
   *"session is not locked"*) lock_msg="no session lock to clear" ;;
-  *) lock_msg="crashed lockscreen cleared" ;;
+  *"error:"*)
+    echo "reset-hyprlock: Hyprland refused recovery: $eval_out" >&2
+    [ "$eval_rc" -ne 0 ] || eval_rc=1
+    exit "$eval_rc"
+    ;;
+  *) lock_msg="crashed lockscreen cleared; session unlocked" ;;
 esac
 
 if [ "$dpms_off" -eq 1 ]; then
-  hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' >/dev/null 2>&1
+  if ! hyprctl dispatch 'hl.dsp.dpms({ action = "on" })' >/dev/null 2>&1; then
+    echo "reset-hyprlock: failed to turn DPMS on" >&2
+    exit 1
+  fi
   brightnessctl --quiet set 100% >/dev/null 2>&1 ||
     echo "reset-hyprlock: warning: brightnessctl could not set 100%" >&2
   echo "$lock_msg; outputs woken and brightness set to 100%."
