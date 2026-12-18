@@ -1,5 +1,5 @@
 ---
-mode: all
+mode: subagent
 description: |
   Use this agent when you need to create, refine, or optimize prompts for LLMs. This includes designing new prompts from scratch, debugging problematic prompts, improving prompt reliability and consistency, establishing prompt patterns for specific domains, or converting vague requirements into structured prompt specifications. The agent excels at systematic prompt iteration, testing strategies, and creating maintainable prompt systems.
 

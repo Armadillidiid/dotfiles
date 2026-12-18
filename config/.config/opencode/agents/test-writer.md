@@ -1,5 +1,5 @@
 ---
-mode: all
+mode: subagent
 description: |
   Use this agent when you need to write comprehensive test suites for existing code or when implementing test-driven development. This includes creating unit tests, integration tests, or test scenarios for new features. The agent excels at identifying edge cases, writing clear test descriptions, and ensuring proper test coverage.
 

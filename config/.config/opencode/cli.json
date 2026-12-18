@@ -5,7 +5,8 @@
   },
   "keybinds": {
     "session.message.next": "<leader>]",
-    "session.message.previous": "<leader>["
+    "session.message.previous": "<leader>[",
+    "session.tab.next": "<leader>tab"
   },
   "diffs": {
     "wrap": "word",

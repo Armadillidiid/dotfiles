@@ -23,7 +23,7 @@
   ],
   "mcpServers": {
     "kirocrew-panel": {
-      "command": "/tmp/.mount_KiroCrjKmEhD/resources/backend-dist/kirocrew-backend/bin/kirocrew",
+      "command": "/tmp/.mount_KiroCraPEcNK/resources/backend-dist/kirocrew-backend/bin/kirocrew",
       "args": [
         "mcp-panel"
       ]

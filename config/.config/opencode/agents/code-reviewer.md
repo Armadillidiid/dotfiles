@@ -1,5 +1,5 @@
 ---
-mode: all
+mode: subagent
 description: |
   Use this agent when you need expert code review of recently written or modified code. This agent should be invoked after completing a logical chunk of functionality, implementing a new feature, fixing a bug, or making significant changes to existing code. The agent focuses on collaborative improvement rather than gatekeeping, providing actionable feedback on safety, logic, tests, and maintainability. This agent writes a `CODE_REVIEW.md` report in the project's root folder.
 

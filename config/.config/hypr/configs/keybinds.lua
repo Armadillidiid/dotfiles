@@ -65,6 +65,7 @@ hl.bind(mainMod .. " + SHIFT + Q", hl.dsp.exec_cmd([[hyprctl activewindow | grep
 
 -- Group windows
 hl.bind(mainMod .. " + T", hl.dsp.group.toggle())
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.window.move({ out_of_group = true }))
 -- hl.bind(mainMod .. " + bracketleft", hl.dsp.group.prev())
 -- hl.bind(mainMod .. " + bracketright", hl.dsp.group.next())
 

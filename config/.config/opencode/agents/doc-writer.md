@@ -1,5 +1,5 @@
 ---
-mode: all
+mode: subagent
 description: |
   Use this agent when you need to create, update, or improve documentation for code, APIs, features, or projects. This includes writing README files, API documentation, user guides, tutorials, architecture documents, and inline code comments. The agent excels at understanding complex systems, explaining technical concepts clearly, and creating documentation that serves both beginners and experienced users.
 
