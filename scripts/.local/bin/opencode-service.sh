@@ -27,4 +27,4 @@ if [ -r "$secrets_file" ]; then
     set +a
 fi
 
-exec /usr/bin/opencode serve --service
+exec /usr/bin/opencode serve --service --hostname 0.0.0.0 --port 49374
