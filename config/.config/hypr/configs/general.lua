@@ -12,7 +12,8 @@ hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 
 -- `hyprctl keyword` is not available with the Lua config manager, so update the
 -- monitor rule directly instead.
 hl.bind("switch:off:Lid Switch", function()
-	hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1 })
+	-- hl.monitor() merges with the existing rule; explicitly clear disabled.
+	hl.monitor({ output = "eDP-1", mode = "preferred", position = "auto", scale = 1, disabled = false })
 end, { locked = true })
 hl.bind("switch:on:Lid Switch", function()
 	hl.monitor({ output = "eDP-1", disabled = true })
