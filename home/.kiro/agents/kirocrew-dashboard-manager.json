@@ -23,7 +23,7 @@
   ],
   "mcpServers": {
     "kirocrew-panel": {
-      "command": "/tmp/.mount_KiroCraPEcNK/resources/backend-dist/kirocrew-backend/bin/kirocrew",
+      "command": "/tmp/.mount_KiroCrLODIdc/resources/backend-dist/kirocrew-backend/bin/kirocrew",
       "args": [
         "mcp-panel"
       ]
@@ -31,5 +31,26 @@
   },
   "resources": [
     "skill://~/.kiro/crew/skills/dashboard/SKILL.md"
-  ]
+  ],
+  "permissions": {
+    "rules": [
+      {
+        "capability": "mcp",
+        "match": [
+          "kirocrew-panel/dashboard_apply",
+          "kirocrew-panel/dashboard_fields",
+          "kirocrew-panel/dashboard_preview",
+          "kirocrew-panel/dashboard_rollback",
+          "kirocrew-panel/dashboard_save",
+          "kirocrew-panel/dashboard_snapshot",
+          "kirocrew-panel/dashboard_templates",
+          "kirocrew-panel/dashboard_types",
+          "kirocrew-panel/dashboard_write",
+          "kirocrew-panel/panel_publish",
+          "kirocrew-panel/panel_templates"
+        ],
+        "effect": "allow"
+      }
+    ]
+  }
 }
