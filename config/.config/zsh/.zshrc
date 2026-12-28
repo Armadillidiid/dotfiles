@@ -27,3 +27,6 @@ ZSH_MODULES="${ZDOTDIR:-$HOME/.config/zsh}/modules"
 
 # 6. Completions and shell integrations (must be last)
 [[ -f "$ZSH_MODULES/completions.zsh" ]] && source "$ZSH_MODULES/completions.zsh"
+
+# 7. Zellij shell integration (OSC 133 prompt marks + OSC 7 cwd)
+[[ -n "$ZELLIJ" && -f "$ZSH_MODULES/zellij-integration.zsh" ]] && source "$ZSH_MODULES/zellij-integration.zsh"
