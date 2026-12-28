@@ -575,6 +575,9 @@ session_serialization false
 // Default: true
 // 
 // stacked_resize false
+
+// Show stacked-pane titles in one horizontal row instead of n+1 vertical rows
+stacked_pane_list_orientation "horizontal"
  
 // Whether to show tips on startup
 // Default: true
